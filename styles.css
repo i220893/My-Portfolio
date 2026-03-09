@@ -4,37 +4,38 @@
 
 /* --- CSS Custom Properties (Design Tokens) --- */
 :root {
-    /* Primary Palette */
-    --primary-hue: 250;
-    --primary: hsl(var(--primary-hue), 80%, 60%);
-    --primary-light: hsl(var(--primary-hue), 80%, 72%);
-    --primary-dark: hsl(var(--primary-hue), 80%, 45%);
-    --primary-glow: hsla(var(--primary-hue), 90%, 65%, 0.3);
+    /* Primary Palette - Mint Neon Green (#00FF88) */
+    --primary-hue: 152;
+    --primary: #00FF88;
+    --primary-light: #33FF9F;
+    --primary-dark: #00B35F;
+    --primary-glow: rgba(0, 255, 136, 0.4);
 
-    /* Accent */
-    --accent-hue: 180;
-    --accent: hsl(var(--accent-hue), 90%, 55%);
-    --accent-light: hsl(var(--accent-hue), 90%, 70%);
-    --accent-glow: hsla(var(--accent-hue), 90%, 55%, 0.25);
+    /* Accent - Light Mint (#4DFFB8) */
+    --accent-hue: 156;
+    --accent: #4DFFB8;
+    --accent-light: #80FFD0;
+    --accent-glow: rgba(77, 255, 184, 0.35);
 
-    /* Neutrals (Dark Theme) */
-    --bg-primary: hsl(228, 25%, 8%);
-    --bg-secondary: hsl(228, 22%, 11%);
-    --bg-tertiary: hsl(228, 20%, 14%);
-    --bg-card: hsl(228, 22%, 12%);
-    --bg-card-hover: hsl(228, 22%, 16%);
-    --border: hsla(228, 20%, 30%, 0.35);
-    --border-light: hsla(228, 20%, 40%, 0.2);
+    /* Neutrals (Graphite #1A1F25 & Background #0E0E0E) */
+    --bg-primary: #0E0E0E;
+    --bg-secondary: #121417;
+    --bg-tertiary: #1A1F25;
+    --bg-card: #1A1F25;
+    --bg-card-hover: #232A32;
+    --border: #2A323C;
+    --border-light: rgba(42, 50, 60, 0.5);
+    --header-bg: rgba(14, 14, 14, 0.85);
 
-    /* Text */
-    --text-primary: hsl(220, 20%, 95%);
-    --text-secondary: hsl(220, 15%, 70%);
-    --text-muted: hsl(220, 12%, 50%);
+    /* Text - Minty White (#D9EDE1) */
+    --text-primary: #D9EDE1;
+    --text-secondary: #A0B9A8;
+    --text-muted: #7A8E80;
 
     /* Gradient */
     --gradient-primary: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
-    --gradient-bg: linear-gradient(180deg, var(--bg-primary) 0%, hsl(228, 28%, 6%) 100%);
-    --gradient-card: linear-gradient(145deg, hsla(var(--primary-hue), 40%, 20%, 0.15) 0%, transparent 60%);
+    --gradient-bg: linear-gradient(180deg, var(--bg-primary) 0%, #080808 100%);
+    --gradient-card: linear-gradient(145deg, rgba(0, 255, 136, 0.15) 0%, transparent 60%);
 
     /* Typography */
     --font-main: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -116,7 +117,7 @@ img {
 
 .header.scrolled {
     padding: 12px 0;
-    background: hsla(228, 25%, 8%, 0.85);
+    background: var(--header-bg);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
     border-bottom: 1px solid var(--border-light);
@@ -248,8 +249,13 @@ img {
 }
 
 @keyframes heroGlow {
-    0% { transform: translate(0, 0) scale(1); }
-    100% { transform: translate(30px, -20px) scale(1.1); }
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    100% {
+        transform: translate(30px, -20px) scale(1.1);
+    }
 }
 
 /* Particle Background */
@@ -269,10 +275,23 @@ img {
 }
 
 @keyframes particleFloat {
-    0% { opacity: 0; transform: translateY(100vh) scale(0); }
-    10% { opacity: 0.6; }
-    90% { opacity: 0.6; }
-    100% { opacity: 0; transform: translateY(-10vh) scale(1); }
+    0% {
+        opacity: 0;
+        transform: translateY(100vh) scale(0);
+    }
+
+    10% {
+        opacity: 0.6;
+    }
+
+    90% {
+        opacity: 0.6;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-10vh) scale(1);
+    }
 }
 
 .hero-content {
@@ -306,8 +325,17 @@ img {
 }
 
 @keyframes pulse {
-    0%, 100% { opacity: 1; box-shadow: 0 0 0 0 var(--accent-glow); }
-    50% { opacity: 0.7; box-shadow: 0 0 0 8px transparent; }
+
+    0%,
+    100% {
+        opacity: 1;
+        box-shadow: 0 0 0 0 var(--accent-glow);
+    }
+
+    50% {
+        opacity: 0.7;
+        box-shadow: 0 0 0 8px transparent;
+    }
 }
 
 .hero-title {
@@ -352,8 +380,15 @@ img {
 }
 
 @keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0; }
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
 }
 
 .hero-description {
@@ -496,8 +531,15 @@ img {
 }
 
 @keyframes bounceDown {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(8px); }
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(8px);
+    }
 }
 
 /* ============================================
@@ -573,7 +615,7 @@ img {
     color: var(--text-primary);
 }
 
-.about-text > p:not(.about-intro) {
+.about-text>p:not(.about-intro) {
     color: var(--text-secondary);
     margin-bottom: 32px;
     line-height: 1.8;
@@ -1177,6 +1219,7 @@ img {
         opacity: 0;
         transform: translateY(30px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -1188,6 +1231,7 @@ img {
         opacity: 0;
         transform: translateY(-20px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);

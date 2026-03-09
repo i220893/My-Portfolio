@@ -52,10 +52,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // ---- Typing Effect ----
     const typedElement = document.getElementById('typed-text');
     const phrases = [
-        'AI & Machine Learning Engineer',
-        'Quantum Computing Specialist',
-        'Full-Stack Developer',
-        'High-Performance Computing'
+        'AI Specialist',
+        'Software Development & Solutions',
+        'Parallel & Distributed Systems'
     ];
     let phraseIndex = 0;
     let charIndex = 0;
